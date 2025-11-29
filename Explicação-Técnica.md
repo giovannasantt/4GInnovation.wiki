@@ -40,7 +40,7 @@ O sistema implementa uma mecânica de gráfico visual onde MindsetObjects são i
 
 O DialogueManager atua como um wrapper complexo para a runtime da engine Ink, servindo como ponte entre o script narrativo e a lógica C# da Unity.
 
-- Binding de Funções Externas: O gerenciador expõe uma API robusta para o script Ink via BindExternalFunction. Isso permite que o texto narrativo controle diretamente a máquina de estados do jogo, executando ações como:
+- Binding de Funções Externas: O gerenciador expõe uma API para o script Ink via BindExternalFunction. Permitindo que o texto narrativo controle diretamente a máquina de estados do jogo, executando ações como:
 
 - Gestão de Inventário: GetItem chama diretamente o InventoryManager.
 
