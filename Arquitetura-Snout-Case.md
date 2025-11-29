@@ -1,4 +1,22 @@
-# Arquitetura de Estados do Jogador 
+# Arquitetura Central e Padrões de Projeto
+
+O projeto utiliza uma arquitetura baseada em serviços centralizados (Managers) que coordenam entidades menores.
+
+**Padrões de Design Utilizados**
+
+- Singleton: Utilizado extensivamente nos gerenciadores (InputManager, GameCore, UIManager, AudioManager, PuzzleManager, InventoryManager, DialogueManager) para garantir acesso global e instância única.
+
+- State Machine (FSM): Controla o comportamento do jogador e dos inimigos.
+
+- Factory: Utilizado na criação de nós hipóteses.
+
+- Observer: Utilizado para chamar funções quando certos eventos são invocados.
+
+- Command / Bridge: Implementado na integração entre a engine Ink e o código C#.
+
+- Mediator: O UIManager atua como mediador entre os dados do jogo e a representação visual, evitando que componentes de UI (como ItemUnlockedUI) acessem a lógica de jogo diretamente.
+
+## Arquitetura de Estados do Jogador 
 
 O controle do jogador opera sobre um padrão State Machine, onde a lógica de atualização (Update) e entrada (Input) é delegada a classes concretas derivadas de PlayerBaseState.
 
@@ -8,7 +26,7 @@ O controle do jogador opera sobre um padrão State Machine, onde a lógica de at
 
 - Lógica de Morte: O PlayerDeadState isola a lógica de Game Over, alterando visualmente o material do jogador para preto e invocando o método central GameplayCore.instance.Die().
 
-# Sistema de Mindset
+## Sistema de Mindset
 
 O sistema implementa uma mecânica de gráfico visual onde MindsetObjects são instanciados e conectados em tempo real dentro de um Canvas.
 
@@ -18,7 +36,7 @@ O sistema implementa uma mecânica de gráfico visual onde MindsetObjects são i
 
 - Validação de Conexão: O método TryConnect(a, b) do MindsetManager valida se a.ObjectToLink == b ou vice-versa. O sucesso invoca o desbloqueio de um novo nó; a falha dispara o evento OnMindsetUnlockFail.
 
-# Engine de Diálogo e Integração Nativa
+## Diálogo 
 
 O DialogueManager atua como um wrapper complexo para a runtime da engine Ink, servindo como ponte entre o script narrativo e a lógica C# da Unity.
 
@@ -30,7 +48,7 @@ O DialogueManager atua como um wrapper complexo para a runtime da engine Ink, se
 
 - Injeção de Puzzles: Comandos como StartLockPickPuzzle pausam o diálogo e iniciam minigames no PuzzleManager.
 
-# Gerenciamento de Puzzles e Input Mapping
+## Gerenciamento de Puzzles e Input Mapping
 
 O PuzzleManager centraliza a lógica de minigames, manipulando o Input System para isolar controles.
 
@@ -38,7 +56,7 @@ O PuzzleManager centraliza a lógica de minigames, manipulando o Input System pa
 
 - Lógica Vetorial do LockPick: O puzzle de lockpick gera aleatoriamente uma sequência de Vector2Int (filtrando diagonais e zeros). No Update, ele compara o vetor de input normalizado do jogador contra o passo atual da sequência lockPickSteps. Erros ou timeout resultam em penalidade de HP direta via Player.instance.Health.LoseHealth.
 
-# UI
+## UI
 
 O UIManager gerencia a visibilidade de interfaces complexas sem desativar GameObjects abruptamente, mantendo o estado visual fluido.
 
@@ -46,7 +64,7 @@ O UIManager gerencia a visibilidade de interfaces complexas sem desativar GameOb
 
 - Feedback de Itens: A notificação de item ganho (ShowItemGainedUI) utiliza uma sequência de animações: ativação do objeto, preenchimento de dados (IUIDataSettable), movimentação local (DOLocalMoveX) e uma corrotina de espera antes de mover o objeto para fora dos limites da tela.
 
-# Sistema de Áudio
+## Sistema de Áudio
 
 - Manipulação de DSP: Para efeitos de "abafamento" (ex: menus ou pausa), o sistema acessa diretamente o componente AudioLowPassFilter. Corrotinas (SmoothMuffleBGM) interpolam a propriedade cutoffFrequency entre 5000Hz (aberto) e 400Hz (abafado) em tempo real, independentemente da escala de tempo do jogo (Time.unscaledDeltaTime).
 
