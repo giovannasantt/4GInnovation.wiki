@@ -6,13 +6,13 @@ O projeto utiliza uma arquitetura baseada em serviços centralizados (Managers) 
 
 - Singleton: Utilizado extensivamente nos gerenciadores (InputManager, GameCore, UIManager, AudioManager, PuzzleManager, InventoryManager, DialogueManager) para garantir acesso global e instância única.
 
-- State Machine (FSM): Controla o comportamento do jogador e dos inimigos.
+- State Machine: Controla o comportamento do jogador e dos inimigos.
 
 - Factory: Utilizado na criação de nós hipóteses.
 
 - Observer: Utilizado para chamar funções quando certos eventos são invocados.
 
-- Command / Bridge: Implementado na integração entre a engine Ink e o código C#.
+- Command: Implementado na integração entre a engine Ink e o código C#.
 
 - Mediator: O UIManager atua como mediador entre os dados do jogo e a representação visual, evitando que componentes de UI (como ItemUnlockedUI) acessem a lógica de jogo diretamente.
 
