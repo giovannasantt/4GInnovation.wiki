@@ -1,6 +1,6 @@
 # Snout's Wiki – Documentação Técnica
 
-> Aplicativo Flutter `snouts_case_flutter` – wiki investigativa inspirada no universo do jogo **Snout's Case**.  
+> Aplicativo Flutter `snouts_cases` – wiki investigativa inspirada no universo do jogo **Snout's Case**.  
 
 
 ---
@@ -47,7 +47,7 @@ Tudo é apresentado como se fossem **pastas físicas de um arquivo policial**, c
 ### 2.1. Estrutura de pastas (alto nível)
 
 ```text
-snouts_case_flutter/
+snouts_cases/
 ├─ pubspec.yaml
 ├─ assets/
 │  └─ images/  # Texturas, papéis, perfis, sombras, fitas, etc.
